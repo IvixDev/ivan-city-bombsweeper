@@ -41,22 +41,38 @@ const FlagCounter = ({
     }, 0);
   };
 
+  const containerStyle: React.CSSProperties = {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    fontSize: '1.25rem',
+    fontWeight: 800,
+    minWidth: '4rem',
+    height: '3rem',
+    padding: '0 1rem',
+    background: 'var(--surface)',
+    backdropFilter: 'blur(12px)',
+    WebkitBackdropFilter: 'blur(12px)',
+    border: '2px solid rgba(255, 255, 255, 0.15)',
+    borderRadius: 'var(--radius-md)',
+    boxShadow: 'var(--shadow-md), inset 0 0 20px rgba(139, 92, 246, 0.1)',
+    color: 'var(--text-primary)',
+    position: 'relative',
+  };
+
+  const valueStyle: React.CSSProperties = {
+    marginLeft: '0.5rem',
+    background: 'linear-gradient(135deg, var(--primary-light), var(--secondary-light))',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    backgroundClip: 'text',
+  };
+
   return (
-    <p
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        fontSize: 16,
-        fontWeight: 900,
-        width: 28,
-        height: 28,
-        border: "2px solid rgb(var(--foreground-rgb))",
-        background: "rgb(var(--background-start-rgb))",
-      }}
-    >
-      {count}
-    </p>
+    <div style={containerStyle}>
+      <span style={{ fontSize: '1rem', opacity: 0.6 }}>🚩</span>
+      <span style={valueStyle}>{count}</span>
+    </div>
   );
 };
 
